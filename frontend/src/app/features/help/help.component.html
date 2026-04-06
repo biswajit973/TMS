@@ -1,0 +1,108 @@
+<section class="page-shell help-shell">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Help</h1>
+      <p class="page-subtitle">
+        This page gives your team a simple guide to the main parts of TaskFlow and the best way to use them.
+      </p>
+    </div>
+  </header>
+
+  <div class="help-grid">
+    <article class="app-card help-card help-card-wide">
+      <span class="help-kicker">Quick start</span>
+      <h2>How to get going</h2>
+      <ol class="help-list ordered">
+        <li>Sign in and open the project you are working on.</li>
+        <li>Use Board when you want to move work by status.</li>
+        <li>Use Tasks when you need filters, sorting, or a detailed review.</li>
+        <li>Open a ticket to update the assignee, sprint, time, comments, or subtasks.</li>
+        <li>Check Dashboard when you want a quick view of workload, activity, and delivery health.</li>
+      </ol>
+    </article>
+
+    <article class="app-card help-card">
+      <span class="help-kicker">Projects and sprints</span>
+      <h2>How work is organized</h2>
+      <p>
+        Projects hold the full stream of work for a product or delivery area. Each project can contain labels,
+        sprints, parent tickets, subtasks, comments, and activity history.
+      </p>
+      <p>
+        Sprints help the team group work for a time box such as Sprint 1 or Sprint 2. Assign a sprint when the
+        ticket belongs to a planned delivery window.
+      </p>
+    </article>
+
+    <article class="app-card help-card">
+      <span class="help-kicker">Tickets and subtasks</span>
+      <h2>How to break down work</h2>
+      <p>
+        A top level ticket should represent the main feature, bug, or change request. Each new top level ticket can
+        create the common delivery subtasks automatically.
+      </p>
+      <p>
+        The default subtasks are Update UI, Update REST API, Team Review or Code Review, and Testing. This keeps the
+        work clear for design, engineering, and quality.
+      </p>
+    </article>
+
+    <article class="app-card help-card">
+      <span class="help-kicker">Status guide</span>
+      <h2>What each status means</h2>
+      <div class="status-grid">
+        <div class="status-item" *ngFor="let item of statusGuide">
+          <strong>{{ item.title }}</strong>
+          <p>{{ item.description }}</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="app-card help-card">
+      <span class="help-kicker">Time tracking</span>
+      <h2>How time is measured</h2>
+      <p>
+        Each ticket stores estimated hours and logged hours. Remaining time is calculated from those values so the
+        team can see whether work is on track.
+      </p>
+      <p>
+        The dashboard shows a team time view so leads can quickly see who has work assigned, how much time is logged,
+        and where the remaining effort sits.
+      </p>
+    </article>
+
+    <article class="app-card help-card">
+      <span class="help-kicker">Board and task list</span>
+      <h2>When to use each view</h2>
+      <p>
+        Board is best for standups and status movement. It shows the main tickets for the project and lets you move
+        them between Open, In Progress, Blocked, and Resolved.
+      </p>
+      <p>
+        Tasks is best for review work. Use it when you need filtering by assignee, sprint, priority, or status, and
+        when you want column sorting and pagination.
+      </p>
+    </article>
+
+    <article class="app-card help-card">
+      <span class="help-kicker">Roles</span>
+      <h2>Who can do what</h2>
+      <p>
+        Admin users can manage projects, labels, user roles, and the global activity feed. Other users can work on
+        assigned tickets, update allowed task fields, add comments, and move delivery work forward.
+      </p>
+      <p>
+        If a page or action is not available, it usually means your role does not allow it for that area of the
+        system.
+      </p>
+    </article>
+
+    <article class="app-card help-card help-card-wide">
+      <span class="help-kicker">Good working habits</span>
+      <h2>Simple rules that keep the board clean</h2>
+      <ul class="help-list">
+        <li *ngFor="let tip of workingTips">{{ tip }}</li>
+      </ul>
+    </article>
+  </div>
+</section>

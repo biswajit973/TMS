@@ -1,0 +1,20 @@
+<section class="column-shell app-card">
+  <header class="column-header">
+    <h3>{{ title }}</h3>
+    <span>{{ tasks.length }}</span>
+  </header>
+
+  <div
+    cdkDropList
+    [id]="status"
+    [cdkDropListData]="tasks"
+    [cdkDropListConnectedTo]="connectedTo"
+    class="card-list"
+    (cdkDropListDropped)="taskDropped.emit($event)"
+  >
+    <div *ngFor="let task of tasks" cdkDrag class="card-item">
+      <app-board-card [task]="task" (selected)="taskSelected.emit(task)" />
+    </div>
+  </div>
+</section>
+

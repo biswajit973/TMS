@@ -1,0 +1,42 @@
+<section class="page-shell">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">User Management</h1>
+      <p class="page-subtitle">Review team members and adjust roles for admin access.</p>
+    </div>
+  </header>
+
+  <app-loading-spinner *ngIf="loading()" />
+
+  <div *ngIf="!loading()" class="app-card user-table">
+    <table>
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users()">
+          <td>
+            <div class="user-cell">
+              <app-avatar [user]="user" size="sm" />
+              <span>{{ user.first_name || user.username }}</span>
+            </div>
+          </td>
+          <td>{{ user.email }}</td>
+          <td>
+            <select [ngModel]="user.role" (ngModelChange)="saveRole(user, $event)">
+              <option value="user">user</option>
+              <option value="admin">admin</option>
+            </select>
+          </td>
+          <td>{{ user.is_active === false ? 'Inactive' : 'Active' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+

@@ -1,0 +1,25 @@
+<section class="page-shell">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-subtitle">A compact view of current delivery progress and recent changes.</p>
+    </div>
+  </header>
+
+  <app-loading-spinner *ngIf="loading()" />
+
+  <ng-container *ngIf="!loading()">
+    <app-stats-cards [cards]="cards()" />
+
+    <div class="dashboard-grid">
+      <app-task-distribution [byStatus]="stats().by_status" />
+      <app-recent-activity [activities]="stats().recent_activity" />
+    </div>
+
+    <div class="dashboard-grid">
+      <app-time-allocation [entries]="stats().team_time_allocation" />
+      <app-my-tasks [tasks]="myTasks()" />
+    </div>
+
+  </ng-container>
+</section>

@@ -1,0 +1,86 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(97, 111, 141, 0.12);
+  background: rgba(248, 250, 253, 0.76);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+
+.topbar-leading,
+.topbar-actions,
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar-leading {
+  min-width: 0;
+}
+
+.title-stack {
+  display: grid;
+  gap: 4px;
+}
+
+.topbar h2,
+.topbar p {
+  margin: 0;
+}
+
+.eyebrow,
+.topbar p,
+.user-chip span {
+  color: var(--color-text-secondary);
+}
+
+.eyebrow {
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.chrome-button {
+  min-width: 92px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(97, 111, 141, 0.18);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.user-chip {
+  padding: 6px 10px 6px 6px;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.user-chip div {
+  display: grid;
+}
+
+.quiet-button {
+  background: rgba(255, 255, 255, 0.82);
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 14px;
+  }
+
+  .topbar-leading {
+    width: 100%;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

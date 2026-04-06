@@ -1,0 +1,40 @@
+.card-shell {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+  cursor: pointer;
+}
+
+.card-topline,
+.card-footer,
+.label-row,
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+h4 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.label {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.card-footer span,
+.card-topline span,
+.card-meta span {
+  color: var(--color-text-secondary);
+  font-size: 0.82rem;
+}

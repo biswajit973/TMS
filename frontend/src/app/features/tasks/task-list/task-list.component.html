@@ -1,0 +1,133 @@
+<section class="stack">
+  <header class="view-toolbar">
+    <div>
+      <h2>Task List</h2>
+      <p>Filter project work, inspect details, and create new tasks from the table view.</p>
+    </div>
+    <button type="button" class="button-primary" (click)="openCreatePanel()">Create task</button>
+  </header>
+
+  <div class="app-card filter-bar">
+    <app-search-input placeholder="Search tasks" (search)="updateSearch($event)" />
+
+    <select [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event); applyFilters()">
+      <option value="">All statuses</option>
+      <option *ngFor="let status of statuses" [value]="status">{{ formatLabel(status) }}</option>
+    </select>
+
+    <select [ngModel]="priorityFilter()" (ngModelChange)="priorityFilter.set($event); applyFilters()">
+      <option value="">All priorities</option>
+      <option *ngFor="let priority of priorities" [value]="priority">{{ formatLabel(priority) }}</option>
+    </select>
+
+    <select [ngModel]="assigneeFilter()" (ngModelChange)="updateAssigneeFilter($event)">
+      <option value="">All assignees</option>
+      <option *ngFor="let assignee of assignees()" [value]="assignee.id">{{ assigneeLabel(assignee) }}</option>
+    </select>
+
+    <select [ngModel]="sprintFilter()" (ngModelChange)="updateSprintFilter($event)">
+      <option value="">All sprints</option>
+      <option *ngFor="let sprint of sprints()" [value]="sprint.id">{{ sprint.name }}</option>
+    </select>
+  </div>
+
+  <app-loading-spinner *ngIf="loading()" />
+
+  <ng-container *ngIf="!loading()">
+    <div *ngIf="tasks().length; else empty" class="app-card table-shell">
+      <table>
+        <thead>
+          <tr>
+            <th>
+              <button type="button" class="sort-button" (click)="toggleSort('title')">
+                <span>Title</span>
+                <span class="sort-indicator" [class.active]="isSortedBy('title')">{{ sortSymbol('title') }}</span>
+              </button>
+            </th>
+            <th>
+              <button type="button" class="sort-button" (click)="toggleSort('status')">
+                <span>Status</span>
+                <span class="sort-indicator" [class.active]="isSortedBy('status')">{{ sortSymbol('status') }}</span>
+              </button>
+            </th>
+            <th>Sprint</th>
+            <th>
+              <button type="button" class="sort-button" (click)="toggleSort('priority')">
+                <span>Priority</span>
+                <span class="sort-indicator" [class.active]="isSortedBy('priority')">{{ sortSymbol('priority') }}</span>
+              </button>
+            </th>
+            <th>
+              <button type="button" class="sort-button" (click)="toggleSort('assignee__username')">
+                <span>Assignee</span>
+                <span class="sort-indicator" [class.active]="isSortedBy('assignee__username')">
+                  {{ sortSymbol('assignee__username') }}
+                </span>
+              </button>
+            </th>
+            <th>
+              <span>Remaining</span>
+            </th>
+            <th>
+              <button type="button" class="sort-button" (click)="toggleSort('due_date')">
+                <span>Due Date</span>
+                <span class="sort-indicator" [class.active]="isSortedBy('due_date')">{{ sortSymbol('due_date') }}</span>
+              </button>
+            </th>
+            <th>
+              <button type="button" class="sort-button" (click)="toggleSort('created_at')">
+                <span>Created</span>
+                <span class="sort-indicator" [class.active]="isSortedBy('created_at')">
+                  {{ sortSymbol('created_at') }}
+                </span>
+              </button>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let task of tasks()" (click)="openTask(task)">
+            <td>{{ task.title }}</td>
+            <td><app-status-badge [status]="task.status" /></td>
+            <td>{{ sprintLabel(task) }}</td>
+            <td><app-priority-icon [priority]="task.priority" /></td>
+            <td>
+              <div class="assignee-cell">
+                <app-avatar [user]="task.assignee" size="sm" />
+                <span>{{ assigneeLabel(task.assignee) }}</span>
+              </div>
+            </td>
+            <td>{{ task.remaining_hours }}h</td>
+            <td>{{ task.due_date || '--' }}</td>
+            <td>{{ task.created_at | date: 'mediumDate' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      <span class="pagination-summary">{{ pageSummary() }}</span>
+      <div class="pagination-actions">
+        <button type="button" class="button-secondary" (click)="previousPage()" [disabled]="!hasPreviousPage()">
+          Previous
+        </button>
+        <span>Page {{ page() }} of {{ totalPages() }}</span>
+        <button type="button" class="button-secondary" (click)="nextPage()" [disabled]="!hasNextPage()">
+          Next
+        </button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #empty>
+    <app-empty-state icon="≡" message="No tasks matched the current filter set." />
+  </ng-template>
+</section>
+
+<app-task-create-panel
+  *ngIf="createPanelOpen()"
+  [projectId]="projectId"
+  (closed)="closeCreatePanel()"
+  (created)="handleTaskCreated($event)"
+/>
+
+<app-task-detail [task]="selectedTask()" (closed)="closeTaskDetail()" (taskUpdated)="handleTaskUpdated($event)" />

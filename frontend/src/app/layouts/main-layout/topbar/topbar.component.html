@@ -1,0 +1,27 @@
+<header class="topbar">
+  <div class="topbar-leading">
+    <button type="button" class="chrome-button" (click)="toggleNavigation()">
+      {{ chrome.sidebarCollapsed() ? 'Expand' : 'Collapse' }}
+    </button>
+
+    <div class="title-stack">
+      <span class="eyebrow">Operations</span>
+      <div>
+        <h2>TaskFlow Workspace</h2>
+        <p>Sharper navigation, denser information, and more working room.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="topbar-actions">
+    <a routerLink="/help" class="button-secondary quiet-button">Help</a>
+    <div class="user-chip app-card">
+      <app-avatar [user]="currentUser()" size="sm" />
+      <div>
+        <strong>{{ currentUser()?.first_name || currentUser()?.username }}</strong>
+        <span>{{ currentUser()?.role }}</span>
+      </div>
+    </div>
+    <button type="button" class="button-secondary quiet-button" (click)="logout()">Logout</button>
+  </div>
+</header>

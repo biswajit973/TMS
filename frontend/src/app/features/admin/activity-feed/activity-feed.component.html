@@ -1,0 +1,48 @@
+<section class="page-shell">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Global Activity</h1>
+      <p class="page-subtitle">Review cross-project changes, comments, and workflow updates across the workspace.</p>
+    </div>
+    <div class="page-tools">
+      <button type="button" class="button-secondary" (click)="loadPage(1)">Refresh</button>
+    </div>
+  </header>
+
+  <app-loading-spinner *ngIf="loading()" />
+
+  <div *ngIf="!loading()" class="stack">
+    <div class="app-card activity-shell" *ngIf="entries().length; else empty">
+      <article *ngFor="let item of entries(); trackBy: trackByEntry" class="activity-row">
+        <div class="activity-main">
+          <strong>{{ actionSummary(item) }}</strong>
+          <p>{{ contextLabel(item) }}</p>
+        </div>
+        <div class="activity-meta">
+          <span>{{ item.created_at | relativeTime }}</span>
+          <span>{{ valueChangeLabel(item) }}</span>
+        </div>
+      </article>
+    </div>
+
+    <ng-template #empty>
+      <div class="app-card empty-card">
+        <strong>No activity yet</strong>
+        <p>Global activity will appear here as users update projects, tasks, and comments.</p>
+      </div>
+    </ng-template>
+
+    <div class="pagination-row" *ngIf="count() > 0">
+      <span>{{ count() }} total entries</span>
+      <div class="pagination-actions">
+        <button type="button" class="button-secondary" [disabled]="!hasPrevious()" (click)="loadPage(page() - 1)">
+          Previous
+        </button>
+        <span>Page {{ page() }}</span>
+        <button type="button" class="button-secondary" [disabled]="!hasNext()" (click)="loadPage(page() + 1)">
+          Next
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

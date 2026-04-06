@@ -1,0 +1,60 @@
+<section class="page-shell">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Projects</h1>
+      <p class="page-subtitle">Browse active delivery streams and open their board or task views.</p>
+    </div>
+  </header>
+
+  <article *ngIf="canCreateProject()" class="app-card project-create-card">
+    <header class="section-head">
+      <div>
+        <h3>Create Project</h3>
+        <p>Set up a new delivery workspace for a product, program, or release stream.</p>
+      </div>
+      <span class="permission-chip">Admin</span>
+    </header>
+
+    <form class="project-create-form" [formGroup]="projectForm" (ngSubmit)="createProject()">
+      <div class="field">
+        <label for="project-create-name">Name</label>
+        <input id="project-create-name" formControlName="name" />
+      </div>
+
+      <div class="field">
+        <label for="project-create-key">Key</label>
+        <input id="project-create-key" formControlName="key" maxlength="10" />
+      </div>
+
+      <div class="field project-description-field">
+        <label for="project-create-description">Description</label>
+        <textarea id="project-create-description" formControlName="description"></textarea>
+      </div>
+
+      <div class="project-create-actions">
+        <button type="submit" class="button-primary" [disabled]="savingProject()">
+          {{ savingProject() ? 'Creating...' : 'Create project' }}
+        </button>
+      </div>
+    </form>
+  </article>
+
+  <app-loading-spinner *ngIf="loading()" />
+
+  <div *ngIf="!loading() && projects().length; else empty" class="project-grid">
+    <a
+      *ngFor="let project of projects(); trackBy: trackByProject"
+      class="app-card project-card"
+      [routerLink]="['/projects', project.id]"
+    >
+      <div class="project-key">{{ project.key }}</div>
+      <h3>{{ project.name }}</h3>
+      <p>{{ project.description || 'No project description yet.' }}</p>
+      <span>Owner: {{ project.owner.first_name || project.owner.username }}</span>
+    </a>
+  </div>
+
+  <ng-template #empty>
+    <app-empty-state icon="□" message="Projects will appear here once they are created." />
+  </ng-template>
+</section>

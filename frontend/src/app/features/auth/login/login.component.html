@@ -1,0 +1,35 @@
+<section class="stack">
+  <div>
+    <h2>Sign in</h2>
+    <p>Use your email and password to continue.</p>
+  </div>
+
+  <form class="stack" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" placeholder="you@company.com" />
+      <span class="error-text" *ngIf="form.controls.email.touched && form.controls.email.invalid">
+        Enter a valid email address.
+      </span>
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" placeholder="••••••••" />
+      <span class="error-text" *ngIf="form.controls.password.touched && form.controls.password.invalid">
+        Password is required.
+      </span>
+    </div>
+
+    <button type="submit" class="button-primary" [disabled]="loading()">
+      <app-loading-spinner *ngIf="loading()" [inline]="true" />
+      <span>{{ loading() ? 'Signing in...' : 'Sign in' }}</span>
+    </button>
+  </form>
+
+  <p class="meta">
+    No account yet?
+    <a routerLink="/register">Create one</a>
+  </p>
+</section>
+

@@ -1,0 +1,32 @@
+<section class="stack">
+  <header class="view-toolbar">
+    <div>
+      <h2>Board</h2>
+      <p>Move work across statuses and create new tasks without leaving the project.</p>
+    </div>
+    <button type="button" class="button-primary" (click)="openCreatePanel()">Create task</button>
+  </header>
+
+  <app-loading-spinner *ngIf="loading()" />
+
+  <div *ngIf="!loading()" class="board-grid">
+    <app-board-column
+      *ngFor="let column of columns"
+      [title]="column.label"
+      [status]="column.key"
+      [tasks]="board()[column.key]"
+      [connectedTo]="dropListIds"
+      (taskDropped)="onTaskDropped($event, column.key)"
+      (taskSelected)="openTask($event)"
+    />
+  </div>
+</section>
+
+<app-task-create-panel
+  *ngIf="createPanelOpen()"
+  [projectId]="projectId"
+  (closed)="closeCreatePanel()"
+  (created)="handleTaskCreated($event)"
+/>
+
+<app-task-detail [task]="selectedTask()" (closed)="closeTaskDetail()" (taskUpdated)="handleTaskUpdated($event)" />

@@ -1,0 +1,29 @@
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  flex-wrap: wrap;
+}
+
+.tabs a {
+  padding: 10px 14px;
+  border-radius: 12px;
+  color: var(--color-text-secondary);
+}
+
+.tabs a.active {
+  background: #eef2ff;
+  color: #3730a3;
+  font-weight: 600;
+}
+
+.project-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3730a3;
+  font-weight: 700;
+}
+

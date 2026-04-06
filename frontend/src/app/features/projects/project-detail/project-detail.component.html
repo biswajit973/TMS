@@ -1,0 +1,20 @@
+<section class="page-shell">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">{{ project()?.name || 'Project Workspace' }}</h1>
+      <p class="page-subtitle">
+        {{ project()?.description || 'Switch between board, list, and settings views for this project.' }}
+      </p>
+    </div>
+    <div class="project-chip" *ngIf="project()">{{ project()?.key }}</div>
+  </header>
+
+  <nav class="app-card tabs">
+    <a routerLink="board" routerLinkActive="active">Board</a>
+    <a routerLink="tasks" routerLinkActive="active">Tasks</a>
+    <a routerLink="settings" routerLinkActive="active">Settings</a>
+  </nav>
+
+  <router-outlet />
+</section>
+

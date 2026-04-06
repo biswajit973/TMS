@@ -1,0 +1,25 @@
+<article class="card-shell" (click)="selected.emit()">
+  <div class="card-topline">
+    <app-priority-icon [priority]="task.priority" />
+    <span *ngIf="task.due_date">{{ task.due_date }}</span>
+  </div>
+
+  <h4>{{ task.title }}</h4>
+
+  <div class="card-meta" *ngIf="task.sprint || task.remaining_hours || task.subtask_count">
+    <span *ngIf="task.sprint">{{ task.sprint.name }}</span>
+    <span *ngIf="task.remaining_hours">{{ task.remaining_hours }}h left</span>
+    <span *ngIf="task.subtask_count">{{ task.resolved_subtask_count }}/{{ task.subtask_count }} subtasks</span>
+  </div>
+
+  <div class="label-row" *ngIf="task.labels.length">
+    <span *ngFor="let label of task.labels" class="label" [style.background]="label.color + '20'" [style.color]="label.color">
+      {{ label.name }}
+    </span>
+  </div>
+
+  <div class="card-footer">
+    <app-avatar [user]="task.assignee" size="sm" />
+    <span>{{ task.assignee?.first_name || task.assignee?.username || 'Unassigned' }}</span>
+  </div>
+</article>

@@ -1,0 +1,187 @@
+<aside class="detail-overlay" *ngIf="task">
+  <div class="detail-backdrop" (click)="closed.emit()"></div>
+
+  <section class="detail-panel">
+    <app-loading-spinner *ngIf="loading()" />
+
+    <ng-container *ngIf="!loading() && taskState() as currentTask">
+      <header class="detail-header">
+        <div class="header-copy">
+          <div class="breadcrumb-row" *ngIf="canGoBack() || currentTask.parent_task">
+            <button *ngIf="canGoBack()" type="button" class="button-secondary slim" (click)="goBack()">Back</button>
+            <span *ngIf="currentTask.parent_task">Subtask of {{ currentTask.parent_task.title }}</span>
+          </div>
+          <h3>{{ currentTask.title }}</h3>
+          <p>{{ currentTask.updated_at | relativeTime }}</p>
+        </div>
+        <button type="button" class="button-secondary" (click)="closed.emit()">Close</button>
+      </header>
+
+      <div class="detail-meta">
+        <app-status-badge [status]="currentTask.status" />
+        <app-priority-icon [priority]="currentTask.priority" />
+        <app-avatar [user]="currentTask.assignee" size="sm" />
+        <span class="assignee-name">{{ assigneeLabel(currentTask.assignee) }}</span>
+      </div>
+
+      <section class="detail-section">
+        <h4>Planning Snapshot</h4>
+        <div class="summary-grid">
+          <article class="summary-card">
+            <span>Sprint</span>
+            <strong>{{ currentTask.sprint?.name || 'Backlog' }}</strong>
+          </article>
+          <article class="summary-card">
+            <span>Estimated</span>
+            <strong>{{ currentTask.estimated_hours }}h</strong>
+          </article>
+          <article class="summary-card">
+            <span>Logged</span>
+            <strong>{{ currentTask.logged_hours }}h</strong>
+          </article>
+          <article class="summary-card">
+            <span>Remaining</span>
+            <strong>{{ currentTask.remaining_hours }}h</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h4>Task Details</h4>
+        <app-task-form
+          [task]="currentTask"
+          [availableAssignees]="availableAssignees()"
+          [availableLabels]="availableLabels()"
+          [availableSprints]="availableSprints()"
+          submitLabel="Save changes"
+          [showCancel]="false"
+          (saved)="saveTask($event)"
+        />
+        <p class="helper-text" *ngIf="savingTask()">Saving task changes...</p>
+      </section>
+
+      <section class="detail-section" *ngIf="currentTask.subtasks?.length">
+        <h4>Subtasks</h4>
+        <div class="subtask-list">
+          <button
+            *ngFor="let subtask of currentTask.subtasks; trackBy: trackBySubtask"
+            type="button"
+            class="subtask-card"
+            (click)="openSubtask(subtask)"
+          >
+            <div class="subtask-head">
+              <strong>{{ subtask.title }}</strong>
+              <app-status-badge [status]="subtask.status" />
+            </div>
+            <div class="subtask-meta">
+              <span>{{ assigneeLabel(subtask.assignee) }}</span>
+              <span *ngIf="subtask.sprint">{{ subtask.sprint.name }}</span>
+              <span>{{ subtask.remaining_hours }}h left</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h4>Labels</h4>
+        <div *ngIf="currentTask.labels.length; else noLabels" class="label-row">
+          <span
+            *ngFor="let label of currentTask.labels"
+            class="label"
+            [style.background]="label.color + '20'"
+            [style.color]="label.color"
+          >
+            {{ label.name }}
+          </span>
+        </div>
+        <ng-template #noLabels>
+          <p class="helper-text">No labels assigned.</p>
+        </ng-template>
+      </section>
+
+      <section class="detail-section">
+        <h4>Comments</h4>
+
+        <div class="comment-compose">
+          <textarea
+            [ngModel]="commentDraft()"
+            (ngModelChange)="commentDraft.set($event)"
+            placeholder="Add a comment..."
+          ></textarea>
+          <div class="inline-actions">
+            <button type="button" class="button-primary" (click)="addComment()" [disabled]="commentSaving()">
+              {{ commentSaving() ? 'Posting...' : 'Post comment' }}
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="comments().length; else noComments" class="comment-list">
+          <article *ngFor="let comment of comments(); trackBy: trackByComment" class="comment-card">
+            <div class="comment-head">
+              <div class="comment-author">
+                <app-avatar [user]="comment.author" size="sm" />
+                <div>
+                  <strong>{{ comment.author.first_name || comment.author.username }}</strong>
+                  <p>{{ comment.updated_at | relativeTime }}</p>
+                </div>
+              </div>
+
+              <div *ngIf="canManageComment(comment)" class="inline-actions">
+                <button
+                  *ngIf="isCommentAuthor(comment) && editingCommentId() !== comment.id"
+                  type="button"
+                  class="button-secondary slim"
+                  (click)="startCommentEdit(comment)"
+                >
+                  Edit
+                </button>
+                <button type="button" class="button-secondary slim" (click)="deleteComment(comment)">Delete</button>
+              </div>
+            </div>
+
+            <ng-container *ngIf="editingCommentId() === comment.id; else commentView">
+              <textarea
+                [ngModel]="editingCommentDraft()"
+                (ngModelChange)="editingCommentDraft.set($event)"
+              ></textarea>
+              <div class="inline-actions">
+                <button type="button" class="button-secondary slim" (click)="cancelCommentEdit()">Cancel</button>
+                <button type="button" class="button-primary slim" (click)="saveComment(comment)">Save</button>
+              </div>
+            </ng-container>
+
+            <ng-template #commentView>
+              <p class="comment-body">{{ comment.content }}</p>
+            </ng-template>
+          </article>
+        </div>
+
+        <ng-template #noComments>
+          <p class="helper-text">No comments yet.</p>
+        </ng-template>
+      </section>
+
+      <section class="detail-section">
+        <h4>Activity</h4>
+        <div *ngIf="activity().length; else noActivity" class="activity-list">
+          <article *ngFor="let item of activity(); trackBy: trackByActivity" class="activity-row">
+            <strong>{{ activitySummary(item) }}</strong>
+            <p *ngIf="item.new_value && item.action === 'commented'">{{ item.new_value }}</p>
+            <time>{{ item.created_at | relativeTime }}</time>
+          </article>
+        </div>
+
+        <ng-template #noActivity>
+          <p class="helper-text">Activity will appear here as the task changes.</p>
+        </ng-template>
+      </section>
+    </ng-container>
+  </section>
+
+  <app-confirm-dialog
+    *ngIf="commentToDelete() as comment"
+    title="Delete Comment"
+    message="Are you sure you want to delete this comment?"
+    (confirmed)="confirmDeleteComment($event)"
+  />
+</aside>

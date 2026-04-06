@@ -1,0 +1,22 @@
+<div
+  class="layout-shell"
+  [class.sidebar-collapsed]="chrome.sidebarCollapsed()"
+  [class.mobile-sidebar-open]="chrome.mobileSidebarOpen()"
+>
+  <button
+    type="button"
+    class="mobile-backdrop"
+    aria-label="Close navigation"
+    (click)="chrome.closeMobileSidebar()"
+  ></button>
+  <app-sidebar />
+  <div class="layout-content">
+    <app-topbar />
+    <main class="content-area">
+      <div class="content-frame">
+        <router-outlet />
+      </div>
+    </main>
+  </div>
+  <app-notification-toast />
+</div>

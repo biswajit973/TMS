@@ -1,0 +1,33 @@
+.column-shell {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.column-header h3,
+.column-header span {
+  margin: 0;
+}
+
+.column-header span {
+  color: var(--color-text-secondary);
+}
+
+.card-list {
+  min-height: 120px;
+  display: grid;
+  gap: 12px;
+}
+
+.card-item.cdk-drag-preview {
+  box-shadow: 0 18px 30px rgba(15, 23, 42, 0.14);
+}
+

@@ -1,0 +1,28 @@
+<aside class="create-overlay">
+  <div class="create-backdrop" (click)="closed.emit()"></div>
+
+  <section class="create-panel">
+    <header class="create-header">
+      <div>
+        <h3>Create Task</h3>
+        <p>Add a new task with sprint planning, time tracking, and the standard engineering subtasks.</p>
+      </div>
+      <button type="button" class="button-secondary" (click)="closed.emit()">Close</button>
+    </header>
+
+    <app-loading-spinner *ngIf="loading()" />
+
+    <ng-container *ngIf="!loading()">
+      <app-task-form
+        [availableAssignees]="availableAssignees()"
+        [availableLabels]="availableLabels()"
+        [availableSprints]="availableSprints()"
+        [showDefaultSubtasksToggle]="true"
+        submitLabel="Create task"
+        (saved)="createTask($event)"
+        (cancelled)="closed.emit()"
+      />
+      <p class="helper-text" *ngIf="saving()">Creating task...</p>
+    </ng-container>
+  </section>
+</aside>

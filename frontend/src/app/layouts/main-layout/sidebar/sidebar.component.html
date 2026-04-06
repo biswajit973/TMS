@@ -1,0 +1,71 @@
+<aside
+  class="sidebar"
+  [class.collapsed]="chrome.sidebarCollapsed()"
+  [class.mobile-open]="chrome.mobileSidebarOpen()"
+>
+  <div class="sidebar-head">
+    <div class="brand">
+      <div class="brand-mark">TF</div>
+      <div class="brand-copy">
+        <strong>TaskFlow</strong>
+        <p>Focused operations</p>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="icon-toggle desktop-toggle"
+      [attr.aria-label]="chrome.sidebarCollapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+      (click)="chrome.toggleSidebar()"
+    >
+      {{ chrome.sidebarCollapsed() ? '>>' : '<<' }}
+    </button>
+
+    <button
+      type="button"
+      class="icon-toggle mobile-toggle"
+      aria-label="Close navigation"
+      (click)="chrome.closeMobileSidebar()"
+    >
+      X
+    </button>
+  </div>
+
+  <div class="workspace-card" *ngIf="!chrome.sidebarCollapsed()">
+    <span class="workspace-kicker">Workspace</span>
+    <strong>Delivery Console</strong>
+    <p>Fast project control with less visual noise.</p>
+  </div>
+
+  <nav class="nav-group">
+    <a
+      *ngFor="let link of primaryLinks"
+      [routerLink]="link.path"
+      routerLinkActive="active"
+      [attr.aria-label]="link.label"
+      (click)="chrome.closeMobileSidebar()"
+    >
+      <span class="nav-tag">{{ link.tag }}</span>
+      <span class="nav-copy" *ngIf="!chrome.sidebarCollapsed()">{{ link.label }}</span>
+    </a>
+  </nav>
+
+  <nav *ngIf="currentUser()?.role === 'admin'" class="nav-group">
+    <h4 *ngIf="!chrome.sidebarCollapsed()">Admin</h4>
+    <a
+      *ngFor="let link of adminLinks"
+      [routerLink]="link.path"
+      routerLinkActive="active"
+      [attr.aria-label]="link.label"
+      (click)="chrome.closeMobileSidebar()"
+    >
+      <span class="nav-tag">{{ link.tag }}</span>
+      <span class="nav-copy" *ngIf="!chrome.sidebarCollapsed()">{{ link.label }}</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-foot" *ngIf="!chrome.sidebarCollapsed()">
+    <span>Signed in as</span>
+    <strong>{{ currentUser()?.first_name || currentUser()?.username }}</strong>
+  </div>
+</aside>

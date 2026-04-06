@@ -1,0 +1,48 @@
+.create-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr minmax(340px, 460px);
+  z-index: 60;
+}
+
+.create-backdrop {
+  background: rgba(15, 23, 42, 0.32);
+}
+
+.create-panel {
+  background: #fff;
+  padding: 24px;
+  overflow-y: auto;
+  box-shadow: -18px 0 32px rgba(15, 23, 42, 0.12);
+}
+
+.create-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.create-header h3,
+.create-header p,
+.helper-text {
+  margin: 0;
+}
+
+.create-header p,
+.helper-text {
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 720px) {
+  .create-overlay {
+    grid-template-columns: 1fr;
+  }
+
+  .create-backdrop {
+    display: none;
+  }
+}
+

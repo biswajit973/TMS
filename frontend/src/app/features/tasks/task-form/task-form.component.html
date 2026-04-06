@@ -1,0 +1,92 @@
+<form class="stack" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="field">
+    <label for="task-title">Title</label>
+    <input id="task-title" formControlName="title" />
+  </div>
+
+  <div class="field">
+    <label for="task-description">Description</label>
+    <textarea id="task-description" formControlName="description"></textarea>
+  </div>
+
+  <div class="split">
+    <div class="field">
+      <label for="task-status">Status</label>
+      <select id="task-status" formControlName="status">
+        <option *ngFor="let status of statuses" [value]="status">{{ statusLabel(status) }}</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="task-priority">Priority</label>
+      <select id="task-priority" formControlName="priority">
+        <option *ngFor="let priority of priorities" [value]="priority">{{ priorityLabel(priority) }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="triple">
+    <div class="field">
+      <label for="task-assignee">Assignee</label>
+      <select id="task-assignee" formControlName="assignee_id">
+        <option [ngValue]="null">Unassigned</option>
+        <option *ngFor="let user of availableAssignees" [ngValue]="user.id">
+          {{ assigneeLabel(user) }}
+        </option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="task-sprint">Sprint</label>
+      <select id="task-sprint" formControlName="sprint_id">
+        <option [ngValue]="null">No sprint</option>
+        <option *ngFor="let sprint of availableSprints" [ngValue]="sprint.id">
+          {{ sprint.name }}
+        </option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="task-due-date">Due date</label>
+      <input id="task-due-date" type="date" formControlName="due_date" />
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="field">
+      <label for="task-estimated-hours">Estimated hours</label>
+      <input id="task-estimated-hours" type="number" min="0" step="0.5" formControlName="estimated_hours" />
+    </div>
+
+    <div class="field">
+      <label for="task-logged-hours">Logged hours</label>
+      <input id="task-logged-hours" type="number" min="0" step="0.5" formControlName="logged_hours" />
+    </div>
+  </div>
+
+  <label *ngIf="showDefaultSubtasksToggle && !task" class="checkbox-row">
+    <input type="checkbox" formControlName="create_default_subtasks" />
+    <span>Create the standard subtasks: Update UI, Update REST API, Team Review / Code Review, and Testing.</span>
+  </label>
+
+  <div class="field" *ngIf="availableLabels.length">
+    <label>Labels</label>
+    <div class="label-picker">
+      <label *ngFor="let label of availableLabels" class="label-option">
+        <input
+          type="checkbox"
+          [checked]="isLabelSelected(label.id)"
+          (change)="toggleLabel(label.id, $any($event.target).checked)"
+        />
+        <span class="label-chip" [style.background]="label.color + '20'" [style.color]="label.color">
+          {{ label.name }}
+        </span>
+      </label>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button *ngIf="showCancel" type="button" class="button-secondary" (click)="cancelled.emit()">Cancel</button>
+    <button type="submit" class="button-primary">{{ submitLabel }}</button>
+  </div>
+</form>

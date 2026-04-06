@@ -1,0 +1,205 @@
+<section class="settings-grid">
+  <article class="app-card settings-shell">
+    <header class="section-head">
+      <div>
+        <h3>Project Settings</h3>
+        <p>Update the project name, key, and description.</p>
+      </div>
+      <span class="permission-chip" *ngIf="!canEditProject()">Read only</span>
+    </header>
+
+    <form class="stack" [formGroup]="projectForm" (ngSubmit)="saveProject()">
+      <div class="field">
+        <label for="project-name">Name</label>
+        <input id="project-name" formControlName="name" />
+      </div>
+
+      <div class="field">
+        <label for="project-key">Key</label>
+        <input id="project-key" formControlName="key" maxlength="10" />
+      </div>
+
+      <div class="field">
+        <label for="project-description">Description</label>
+        <textarea id="project-description" formControlName="description"></textarea>
+      </div>
+
+      <div class="actions" *ngIf="canEditProject()">
+        <button type="submit" class="button-primary" [disabled]="savingProject()">
+          {{ savingProject() ? 'Saving...' : 'Save project' }}
+        </button>
+      </div>
+    </form>
+  </article>
+
+  <article class="app-card settings-shell">
+    <header class="section-head">
+      <div>
+        <h3>Labels</h3>
+        <p>Manage reusable labels for tasks in this project.</p>
+      </div>
+      <span class="permission-chip" *ngIf="!canManageLabels()">Admin only</span>
+    </header>
+
+    <form class="label-create" [formGroup]="labelForm" (ngSubmit)="createLabel()" *ngIf="canManageLabels()">
+      <div class="field">
+        <label for="label-name">Label name</label>
+        <input id="label-name" formControlName="name" placeholder="Backend" />
+      </div>
+
+      <div class="field color-field">
+        <label for="label-color">Color</label>
+        <input id="label-color" type="color" formControlName="color" />
+      </div>
+
+      <button type="submit" class="button-primary" [disabled]="savingLabel()">
+        {{ savingLabel() ? 'Creating...' : 'Add label' }}
+      </button>
+    </form>
+
+    <app-loading-spinner *ngIf="labelsLoading()" />
+
+    <div *ngIf="!labelsLoading() && labels().length; else emptyLabels" class="label-list">
+      <article *ngFor="let label of labels(); trackBy: trackByLabel" class="label-card">
+        <div class="label-meta">
+          <span class="label-swatch" [style.background]="label.color"></span>
+          <div>
+            <strong>{{ label.name }}</strong>
+            <p>{{ label.color }}</p>
+          </div>
+        </div>
+        <button
+          *ngIf="canManageLabels()"
+          type="button"
+          class="button-secondary slim"
+          (click)="deleteLabel(label)"
+          [disabled]="isDeletingLabel(label.id)"
+        >
+          {{ isDeletingLabel(label.id) ? 'Deleting...' : 'Delete' }}
+        </button>
+      </article>
+    </div>
+
+    <ng-template #emptyLabels>
+      <app-empty-state icon="◌" message="No project labels yet." />
+    </ng-template>
+  </article>
+
+  <article class="app-card settings-shell">
+    <header class="section-head">
+      <div>
+        <h3>Sprints</h3>
+        <p>Plan delivery windows like Sprint 1, Sprint 2, and Sprint 3 for task assignment.</p>
+      </div>
+      <span class="permission-chip" *ngIf="!canManageSprints()">Owner or admin</span>
+    </header>
+
+    <form class="sprint-create" [formGroup]="sprintForm" (ngSubmit)="saveSprint()" *ngIf="canManageSprints()">
+      <div class="field">
+        <label for="sprint-name">Sprint name</label>
+        <input id="sprint-name" formControlName="name" placeholder="Sprint 1" />
+      </div>
+
+      <div class="field">
+        <label for="sprint-goal">Goal</label>
+        <input id="sprint-goal" formControlName="goal" placeholder="Checkout milestone" />
+      </div>
+
+      <div class="field">
+        <label for="sprint-start">Start date</label>
+        <input id="sprint-start" type="date" formControlName="start_date" />
+      </div>
+
+      <div class="field">
+        <label for="sprint-end">End date</label>
+        <input id="sprint-end" type="date" formControlName="end_date" />
+      </div>
+
+      <div class="field">
+        <label for="sprint-status">Status</label>
+        <select id="sprint-status" formControlName="status">
+          <option *ngFor="let status of sprintStatuses" [value]="status">{{ status | titlecase }}</option>
+        </select>
+      </div>
+
+      <div class="sprint-actions">
+        <button type="submit" class="button-primary" [disabled]="savingSprint()">
+          {{ savingSprint() ? (editingSprintId() ? 'Saving...' : 'Creating...') : (editingSprintId() ? 'Save sprint' : 'Add sprint') }}
+        </button>
+        <button *ngIf="editingSprintId()" type="button" class="button-secondary" (click)="cancelSprintEdit()">
+          Cancel
+        </button>
+      </div>
+    </form>
+
+    <app-loading-spinner *ngIf="sprintsLoading()" />
+
+    <div *ngIf="!sprintsLoading() && sprints().length; else emptySprints" class="sprint-list">
+      <article *ngFor="let sprint of sprints(); trackBy: trackBySprint" class="label-card">
+        <div class="label-meta">
+          <div class="stacked-meta">
+            <strong>{{ sprint.name }}</strong>
+            <p>{{ sprint.status | titlecase }}<span *ngIf="sprint.start_date || sprint.end_date"> • {{ sprint.start_date || '--' }} to {{ sprint.end_date || '--' }}</span></p>
+            <p *ngIf="sprint.goal">{{ sprint.goal }}</p>
+          </div>
+        </div>
+        <div class="actions" *ngIf="canManageSprints()">
+          <button type="button" class="button-secondary slim" (click)="startEditSprint(sprint)">Edit</button>
+          <button
+            type="button"
+            class="button-secondary slim"
+            (click)="deleteSprint(sprint)"
+            [disabled]="isDeletingSprint(sprint.id)"
+          >
+            {{ isDeletingSprint(sprint.id) ? 'Deleting...' : 'Delete' }}
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <ng-template #emptySprints>
+      <app-empty-state icon="◍" message="No sprints planned yet." />
+    </ng-template>
+  </article>
+
+  <article class="app-card settings-shell danger-shell">
+    <header class="section-head">
+      <div>
+        <h3>Project Control</h3>
+        <p>Delete this project only when the entire workspace should be removed from the system.</p>
+      </div>
+      <span class="permission-chip" *ngIf="!canDeleteProject()">Admin only</span>
+    </header>
+
+    <div class="danger-copy">
+      <p>This removes the project and all related tasks, labels, sprints, comments, and activity records.</p>
+    </div>
+
+    <div class="actions" *ngIf="canDeleteProject()">
+      <button type="button" class="button-danger" (click)="deleteProject()" [disabled]="deletingProject()">
+        {{ deletingProject() ? 'Deleting...' : 'Delete project' }}
+      </button>
+    </div>
+  </article>
+
+  <app-confirm-dialog
+    *ngIf="labelToDelete() as label"
+    [title]="'Delete label ' + label.name"
+    message="Are you sure you want to delete this label?"
+    (confirmed)="confirmDeleteLabel($event)"
+  />
+
+  <app-confirm-dialog
+    *ngIf="sprintToDelete() as sprint"
+    [title]="'Delete sprint ' + sprint.name"
+    message="Are you sure you want to delete this sprint? Tasks in this sprint will be moved back to the backlog."
+    (confirmed)="confirmDeleteSprint($event)"
+  />
+
+  <app-confirm-dialog
+    *ngIf="showDeleteProjectConfirm() && project() as p"
+    [title]="'Delete project ' + p.name"
+    message="This removes the project and all related tasks, labels, sprints, comments, and activity records. This action cannot be undone."
+    (confirmed)="confirmDeleteProject($event)"
+  />
+</section>

@@ -1,0 +1,72 @@
+.page-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.activity-shell {
+  display: grid;
+  gap: 0;
+  overflow: hidden;
+}
+
+.activity-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
+  gap: 18px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.activity-row:last-child {
+  border-bottom: 0;
+}
+
+.activity-main,
+.activity-meta {
+  display: grid;
+  gap: 6px;
+}
+
+.activity-main p,
+.activity-meta span,
+.empty-card p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.activity-meta {
+  justify-items: end;
+  text-align: right;
+}
+
+.empty-card {
+  display: grid;
+  gap: 8px;
+  padding: 24px;
+}
+
+.pagination-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pagination-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .activity-row {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-meta {
+    justify-items: start;
+    text-align: left;
+  }
+}

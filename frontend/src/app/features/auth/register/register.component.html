@@ -1,0 +1,48 @@
+<section class="stack">
+  <div>
+    <h2>Create account</h2>
+    <p>Start with a lightweight workspace for your team.</p>
+  </div>
+
+  <form class="stack" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" formControlName="username" placeholder="team.lead" />
+    </div>
+
+    <div class="split">
+      <div class="field">
+        <label for="first_name">First name</label>
+        <input id="first_name" formControlName="first_name" />
+      </div>
+      <div class="field">
+        <label for="last_name">Last name</label>
+        <input id="last_name" formControlName="last_name" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" placeholder="you@company.com" />
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" placeholder="Minimum 8 characters" />
+      <span class="error-text" *ngIf="form.controls.password.touched && form.controls.password.invalid">
+        Use at least 8 characters.
+      </span>
+    </div>
+
+    <button type="submit" class="button-primary" [disabled]="loading()">
+      <app-loading-spinner *ngIf="loading()" [inline]="true" />
+      <span>{{ loading() ? 'Creating...' : 'Create account' }}</span>
+    </button>
+  </form>
+
+  <p class="meta">
+    Already registered?
+    <a routerLink="/login">Sign in</a>
+  </p>
+</section>
+
